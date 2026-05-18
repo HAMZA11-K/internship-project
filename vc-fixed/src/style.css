@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+
+:root {
+  --bg:          #0a0f0a;
+  --bg2:         #111811;
+  --bg3:         #162016;
+  --surface:     #1a251a;
+  --surface2:    #213021;
+  --green:       #22c55e;
+  --green-dim:   #16a34a;
+  --green-muted: #0f4c22;
+  --green-glow:  #22c55e28;
+  --white:       #f0faf0;
+  --off-white:   #d1e8d4;
+  --muted:       #5a7560;
+  --border:      #2a3d2a;
+  --border2:     #1e2e1e;
+  --red:         #ef4444;
+  --red-dim:     #991b1b;
+  --amber:       #f59e0b;
+  --radius:      12px;
+  --radius-sm:   8px;
+  --font-head:   'Space Grotesk', sans-serif;
+  --font-body:   'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── FIX SCROLLING ──
+   html na body zigomba gushobora gukurura
+   overflow:hidden yari ibuza scrolling ku pages zose */
+html {
+  height: 100%;
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+body {
+  height: 100%;
+  font-family: var(--font-body);
+  color: var(--white);
+  background: var(--bg);
+  /* overflow:auto niho hagomba kuba — ntabwo hidden */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* scrollbar custom */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green-muted); }
+
+/* ── ChatApp igomba kuba fixed height (overflow:hidden iri aha gusa) ── */
+.vc-app-chat {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Pages zindi (Home, About, etc) zishobora gukurura ── */
+.vc-app-page {
+  min-height: 100vh;
+  overflow-y: auto;
+}
